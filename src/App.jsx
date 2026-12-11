@@ -40,9 +40,14 @@ function App() {
 
   return (
     <div className="app-shell">
-      <header className="app-header">
+      <header className="passport-cover">
+        <svg className="passport-emblem" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="26" />
+          <ellipse cx="32" cy="32" rx="11" ry="26" />
+          <path d="M6 32h52M10 19h44M10 45h44" />
+        </svg>
         <h1>مخطط الرحلات العائلية</h1>
-        <p className="muted">خطّط رحلتك العائلية القادمة بمساعدة الذكاء الاصطناعي</p>
+        <p>خطّط رحلتك العائلية القادمة بمساعدة الذكاء الاصطناعي</p>
       </header>
 
       <main className="app-main">
