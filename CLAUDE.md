@@ -8,6 +8,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `npm run build` — production build (also the quickest way to catch JSX/syntax errors)
 - `npm run preview` — serve the production build locally
 - `npm run lint` — run oxlint (config: `.oxlintrc.json`)
+- `npm audit --omit=dev` — vulnerabilities in what actually ships; plain `npm audit` also covers build-only dev deps
 
 There is no test suite configured.
 
@@ -84,6 +85,10 @@ the actual `functionCall`, producing a response with no function call and no tex
 failure, not an HTTP error). Don't remove `thinkingBudget: 0` without also raising `maxOutputTokens`
 substantially to compensate.
 
+**Model-provided URLs:** any URL from the plan (`google_flights_url`, `map_url`, `google_maps_url`, …) must be
+wrapped in `safeUrl()` from `src/utils/safeUrl.js` before going into `href` — it allows only http/https, so a
+`javascript:` link from model output can't run in the page (where the API key sits in localStorage).
+
 **RTL/Arabic:** the whole UI is Arabic-first RTL (`index.html` sets `lang="ar" dir="rtl"`). All user-facing
 strings, including data files and prompt text sent to the model, should stay in Arabic to match.
 
@@ -92,3 +97,5 @@ strings, including data files and prompt text sent to the model, should stay in 
 Deployed to GitHub Pages via `.github/workflows/deploy.yml`, which builds with `npm run build` and
 publishes `dist/` on every push to `main`. `vite.config.js` sets `base: '/trip-planner/'` to match the
 project-pages URL path — if the repo is ever renamed, that `base` must be updated to match.
+
+After pushing, confirm the deploy with `gh run list --limit 1` (conclusion should be `success`).
