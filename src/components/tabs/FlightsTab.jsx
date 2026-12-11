@@ -1,3 +1,5 @@
+import { safeUrl } from '../../utils/safeUrl'
+
 export default function FlightsTab({ flights }) {
   if (!flights) return null
   return (
@@ -57,7 +59,7 @@ export default function FlightsTab({ flights }) {
       )}
 
       {flights.google_flights_url && (
-        <a className="btn-primary link-btn" href={flights.google_flights_url} target="_blank" rel="noreferrer">
+        <a className="btn-primary link-btn" href={safeUrl(flights.google_flights_url)} target="_blank" rel="noreferrer">
           بحث الرحلات على Google Flights
         </a>
       )}

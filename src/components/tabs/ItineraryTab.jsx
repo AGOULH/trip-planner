@@ -1,3 +1,5 @@
+import { safeUrl } from '../../utils/safeUrl'
+
 const TYPE_LABEL = {
   'معلم': '🏛️',
   'مطعم': '🍽️',
@@ -48,7 +50,7 @@ export default function ItineraryTab({ itinerary }) {
                   </div>
                   <p className="notes">{act.description}</p>
                   {act.google_maps_url && (
-                    <a href={act.google_maps_url} target="_blank" rel="noreferrer" className="map-link">
+                    <a href={safeUrl(act.google_maps_url)} target="_blank" rel="noreferrer" className="map-link">
                       عرض على خرائط جوجل ←
                     </a>
                   )}

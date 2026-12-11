@@ -1,10 +1,12 @@
+import { safeUrl } from '../../utils/safeUrl'
+
 export default function AccommodationTab({ accommodation }) {
   if (!accommodation) return null
 
   return (
     <div className="tab-panel">
       {accommodation.map_url && (
-        <a className="btn-secondary link-btn" href={accommodation.map_url} target="_blank" rel="noreferrer">
+        <a className="btn-secondary link-btn" href={safeUrl(accommodation.map_url)} target="_blank" rel="noreferrer">
           عرض أفضل مناطق الإقامة على الخريطة
         </a>
       )}
@@ -18,7 +20,7 @@ export default function AccommodationTab({ accommodation }) {
             <p className="price">{opt.price_per_night}</p>
             <p className="notes">{opt.description}</p>
             {opt.map_url && (
-              <a className="btn-primary link-btn" href={opt.map_url} target="_blank" rel="noreferrer">
+              <a className="btn-primary link-btn" href={safeUrl(opt.map_url)} target="_blank" rel="noreferrer">
                 عرض على الخريطة
               </a>
             )}
