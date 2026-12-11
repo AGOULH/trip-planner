@@ -19,6 +19,8 @@ export default function ApiKeySetup({ apiKey, onSave }) {
         <input
           type={visible ? 'text' : 'password'}
           placeholder="AIza..."
+          aria-label="مفتاح Gemini API"
+          autoComplete="off"
           value={value}
           onChange={(e) => setValue(e.target.value)}
           dir="ltr"

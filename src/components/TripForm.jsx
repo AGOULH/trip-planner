@@ -118,6 +118,7 @@ export default function TripForm({ onSubmit, submitting }) {
           <div className="person-row" key={adult.id}>
             <span className="person-index">{index + 1}</span>
             <select
+              aria-label={`جنسية البالغ ${index + 1}`}
               value={adult.nationality}
               onChange={(e) => updateAdult(adult.id, { nationality: e.target.value })}
             >
@@ -131,6 +132,7 @@ export default function TripForm({ onSubmit, submitting }) {
               <input
                 type="text"
                 placeholder="اكتب الجنسية"
+                aria-label={`جنسية البالغ ${index + 1} (أخرى)`}
                 value={adult.customNationality}
                 onChange={(e) => updateAdult(adult.id, { customNationality: e.target.value })}
               />
